@@ -50,6 +50,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .chip{min-height:48px;padding:6px 18px;border-radius:16px;background:#fff;border:3px solid var(--ink);font-weight:700;box-shadow:0 4px 0 var(--ink)}
 .chip[aria-pressed=true]{background:var(--sun)}
 .bud{display:grid;justify-items:center;padding:6px 10px 2px;border-radius:18px;border:3px solid transparent;font-weight:700}
+.bud.locked svg{filter:brightness(0);opacity:.28}.bud.locked{cursor:pointer}.lk{display:inline-flex;align-items:center;gap:3px;font-size:14px;opacity:.8}
 .bud[aria-pressed=true]{border-color:var(--ink);background:#fff3c4}
 .hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff3c4;border-radius:22px;padding:10px 20px;border:3px solid var(--ink)}.hi{font-size:clamp(32px,6vw,44px);font-weight:800;line-height:1.05;margin:0;color:var(--cab)}.sub{margin:0;font-size:19px;font-weight:700}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
@@ -131,6 +132,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .tile:disabled{opacity:.25;box-shadow:none;transform:translateY(4px)}
 .mini{display:flex;gap:4px}.mini i{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-style:normal;font-weight:800;font-size:20px}
 .cd{font-weight:800;font-size:22px;color:var(--cab);margin:0 0 4px!important}
+.unl{display:grid;justify-items:center;margin-bottom:14px;background:#fff3c4;border:4px dashed var(--cab);border-radius:22px;padding:10px 26px;animation:pop .6s 2}.unl b{font-size:24px;color:var(--cab)}.unl span{font-weight:800;font-size:20px}
 .end{text-align:center;display:grid;justify-items:center;gap:6px;padding-top:20px}.end p{font-size:19px;margin:0 0 10px;max-width:34em}
 .bigb{min-height:56px;padding:6px 24px;border-radius:18px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:20px;color:var(--ink)}.bigb.alt{background:#fff}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -175,11 +177,13 @@ const JER=[
  {n:'Messi',num:10,body:'#f7b5cd',trim:'#1b1b1f',txt:'#1b1b1f'},
  {n:'Dak',num:4,body:'#0b2a5b',trim:'#b0b7bc',txt:'#ffffff'},
  {n:'Kyrie',num:11,body:'#ffffff',trim:'#0053bc',txt:'#0053bc'}];
+const UNL=[0,2,4,6,8];const open_=i=>S.stars>=UNL[i];
 const GT={spell:'Spelling Slam',story:'Story Problems',bonds:'Ten Takedown',monster:'Monster Munch',race:'Rocket Race',bubbles:'Bubble Pop'};
 let S={buddy:0,skill:'from10',lvl:{},stars:0,st:{},mute:false};
 try{const v=JSON.parse(localStorage.getItem('creedMath')||'null');if(v&&v.lvl)S=Object.assign(S,v)}catch(e){}
 for(const k of KS){if(!S.lvl[k])S.lvl[k]=1;if(!S.st[k])S.st[k]=[0,0]}
 if(!Array.isArray(S.mq))S.mq=[];if(!S.qn)S.qn=0;
+if(!(S.stars>=UNL[S.buddy]))S.buddy=0;
 if(!Array.isArray(S.sq))S.sq=[];if(!S.sn)S.sn=0;if(!S.sp)S.sp=[0,0];
 const save=()=>{try{localStorage.setItem('creedMath',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -357,8 +361,8 @@ function endScreen(h,p,art,same){const nx=same?game:ORDER[(ORDER.indexOf(game)+1
  const tick=()=>{if(my!==run)return clearInterval(cdT);$('cd').textContent=`${same?'Rematch':'Next up: '+GT[nx]} in ${n}…`;if(n--<=0){clearInterval(cdT);start(nx)}};
  clearInterval(cdT);tick();cdT=setInterval(tick,1000);
  $('go').onclick=()=>start(nx);$('again').onclick=same?home:()=>start(game)}
-function win(msg){S.stars++;save();paint();confetti();fanfare();
- endScreen(msg,`Way to go, Creed! You earned a star. That's ${S.stars} so far.${S.stars%3===0?' A new planet just lit up on your shelf!':` ${3-S.stars%3} more to light the next planet.`}`,buddy(undefined,130))}
+function win(msg){const nu=JER.findIndex((_,k)=>UNL[k]===S.stars+1);S.stars++;save();paint();confetti();fanfare();
+ endScreen(msg,`Way to go, Creed! You earned a star. That's ${S.stars} so far.${S.stars%3===0?' A new planet just lit up on your shelf!':` ${3-S.stars%3} more to light the next planet.`}${nu>0?` You can pick ${JER[nu].n} on the home screen now!`:''}`,nu>0?`<div class="unl">${buddy(JER[nu],150)}<b>NEW PLAYER UNLOCKED!</b><span>${JER[nu].n} #${JER[nu].num}</span></div>`:buddy(undefined,130))}
 function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, Creed! Every try makes your brain stronger. Want a rematch?',comet(),true)}
 
 /* screens */
@@ -369,7 +373,7 @@ function home(){stop();paint();show('home')}
 function paint(){
  $('starCt').textContent=S.stars;$('muteB').textContent=S.mute?'Sound off':'Sound on';
  $('heroArt').innerHTML=buddy(undefined,110);
- $('buds').innerHTML=JER.map((j,i)=>`<button class="bud" data-b="${i}" aria-pressed="${i===S.buddy}">${buddy(j,64)}<span>${j.n} #${j.num}</span></button>`).join('');
+ $('buds').innerHTML=JER.map((j,i)=>open_(i)?`<button class="bud" data-b="${i}" aria-pressed="${i===S.buddy}">${buddy(j,64)}<span>${j.n} #${j.num}</span></button>`:`<button class="bud locked" data-lk="${i}" aria-label="Locked: win ${UNL[i]} stars">${buddy(j,64)}<span class="lk"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#13233a"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#13233a" stroke-width="2.5" fill="none"/></svg>${UNL[i]} stars</span></button>`).join('')+`<p class="small" id="lkMsg" style="flex-basis:100%">${JER.some((_,i)=>!open_(i))?'Win games to earn stars and unlock more players!':'All players unlocked!'}</p>`;
  $('skills').innerHTML=Object.entries(SK).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===S.skill}">${v}</button>`).join('');
  $('art4').innerHTML=`<svg viewBox="0 0 150 100" width="150" height="100" aria-hidden="true"><path d="M74 2 84 24 108 10 102 36 136 34 110 54 132 76 100 72 100 98 78 80 56 98 52 74 18 82 38 58 8 40 42 36 36 10 60 24Z" fill="#ffd23f" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(-14 42 60)"><rect x="14" y="42" width="54" height="38" rx="7" fill="#ff5d5d" stroke="#13233a" stroke-width="3"/><path d="M68 42 61 52 68 61 61 71 68 80" fill="#ff5d5d" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="39" y="71" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">10</text></g><g transform="rotate(16 110 56)"><rect x="92" y="38" width="38" height="38" rx="7" fill="#3db7f2" stroke="#13233a" stroke-width="3"/><path d="M92 38 99 48 92 57 99 67 92 76" fill="#3db7f2" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="113" y="67" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">5</text></g><path d="M76 30 80 40 72 38ZM84 82 90 90 80 88ZM70 86 74 94 66 93Z" fill="#13233a"/><path d="M4 22H22M2 30H16M128 92H146M134 84H148" stroke="#13233a" stroke-width="3" stroke-linecap="round"/><text x="75" y="22" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="15" fill="#13233a">POW!</text></svg>`;$('art5').innerHTML=buddy(undefined,84);
  $('art6').innerHTML='<div class="mini">'+'SLAM'.split('').map((c,i)=>`<i style="transform:rotate(${[-8,5,-4,9][i]}deg)">${c}</i>`).join('')+'</div>';$('art1').innerHTML=monSVG(92);$('art2').innerHTML=rocket()+comet();
@@ -380,7 +384,8 @@ function paint(){
  $('sq').innerHTML=S.sq.map(m=>`<span class="chip">${esc(m.w)}</span>`).join('');
  $('ptab').innerHTML=KS.map(k=>{const[t,c]=S.st[k];return`<tr><td>${SK[k]}</td><td class="n">${t}</td><td class="n">${t?Math.round(c/t*100)+'%':'–'}</td><td class="n">${S.lvl[k]}</td></tr>`}).join('');
 }
-$('home').onclick=e=>{const b=e.target.closest('[data-b],[data-s],[data-g]');if(!b)return;
+$('home').onclick=e=>{const lk=e.target.closest('[data-lk]');if(lk){const i=+lk.dataset.lk,need=UNL[i]-S.stars;oops();$('lkMsg').textContent=`Win ${need} more ${need===1?'star':'stars'} to unlock ${JER[i].n}!`;return}
+ const b=e.target.closest('[data-b],[data-s],[data-g]');if(!b)return;
  if(b.dataset.b){S.buddy=+b.dataset.b;save();paint();tone(520,.1)}else if(b.dataset.s){S.skill=b.dataset.s;save();paint();tone(520,.1)}else start(b.dataset.g)};
 $('backB').onclick=home;$('backP').onclick=home;$('homeTop').onclick=home;$('homeF').onclick=home;
 $('parB').onclick=()=>{stop();paint();show('par')};
