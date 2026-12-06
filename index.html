@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
 .gcard{display:grid;justify-items:center;gap:4px;padding:16px 12px 14px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);text-align:center;transition:transform .15s}
 .gcard:hover{transform:translateY(-3px)}.gcard b{font-size:22px;line-height:1.1}.gcard span{font-size:15px}
-.g4{background:#fff0b8}.g5{background:#d9f5e3}.g1{background:#dfe3ff}.g2{background:#cdeffd}.g3{background:#ffe0ea}
+.g4{background:#fff0b8}.g6{background:#ffe3cc}.g5{background:#d9f5e3}.g1{background:#dfe3ff}.g2{background:#cdeffd}.g3{background:#ffe0ea}
 .art{height:96px;display:grid;place-items:center}
 .shelf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.shelf svg{width:40px;height:40px}
 .small{font-size:14px;opacity:.75;margin:4px 0 0}
@@ -68,6 +68,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
   <p class="lbl">Pick a game</p>
   <div class="games">
    <button class="gcard g4" data-g="bonds"><span class="art" id="art4"></span><b>Ten Takedown</b><span>Just like Creed's homework: 15 − 8 → 10 − 8 → 2 + 5</span></button>
+   <button class="gcard g6" data-g="spell"><span class="art" id="art6"></span><b>Spelling Slam</b><span>Hear the word, build it with letter tiles</span></button>
    <button class="gcard g5" data-g="story"><span class="art" id="art5"></span><b>Story Problems</b><span>Math stories starring Creed</span></button>
    <button class="gcard g1" data-g="monster"><span class="art" id="art1"></span><b>Monster Munch</b><span>Zap the Grumble Monster with right answers</span></button>
    <button class="gcard g2" data-g="race"><span class="art" id="art2"></span><b>Rocket Race</b><span>Answer fast to beat the comet to the flag</span></button>
@@ -120,6 +121,13 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .stxt{font-size:clamp(20px,4vw,26px);font-weight:700;line-height:1.3;margin:0}.sq{font-size:clamp(36px,8vw,52px)}
 .toks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:4px 0 12px}.toks i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink)}.plus{font-weight:800;font-size:24px;margin:0 6px}
 .hint.win{color:var(--good);font-size:23px}
+.say{display:grid;justify-items:center;gap:0;min-width:72px;min-height:72px;padding:6px;border-radius:16px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:800;font-size:15px;flex:none}
+.slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.slots i{width:clamp(40px,9vw,56px);height:clamp(48px,11vw,66px);border:4px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:clamp(28px,6vw,40px);font-weight:800}
+.slots i.ok{background:#c9f2db;border-color:var(--good)}.slots i.no{background:#ffd6d6;border-color:var(--cab);animation:shake .35s}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:0 auto}
+.tile{width:clamp(48px,11vw,62px);height:clamp(48px,11vw,62px);border-radius:14px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:clamp(28px,6vw,36px);font-weight:800;color:var(--ink)}
+.tile:disabled{opacity:.25;box-shadow:none;transform:translateY(4px)}
+.mini{display:flex;gap:4px}.mini i{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-style:normal;font-weight:800;font-size:20px}
 .end{text-align:center;display:grid;justify-items:center;gap:6px;padding-top:20px}.end p{font-size:19px;margin:0 0 10px;max-width:34em}
 .bigb{min-height:56px;padding:6px 24px;border-radius:18px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:20px;color:var(--ink)}.bigb.alt{background:#fff}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -144,6 +152,10 @@ table{width:100%;border-collapse:collapse;margin:10px 0 16px}th,td{text-align:le
    <li><b>Education.com:</b> short themed races and matching drills → Rocket Race.</li>
    <li><b>DragonBox:</b> show the quantity, not just the symbol → after a miss, a ten-frame picture appears.</li>
    <li><b>Math Playground / Coolmath4Kids:</b> many small games with bright visuals → Bubble Pop, the planet shelf.</li></ul></div>
+  <p class="lbl">This week's spelling words</p>
+  <textarea id="wl" rows="2" style="width:100%;font:inherit;font-size:17px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)" aria-label="Spelling words, separated by commas"></textarea>
+  <p class="row" style="align-items:center;margin:6px 0 0"><button class="bigb alt" id="wlSave" style="min-height:44px;font-size:17px">Save words</button><span class="small" id="wlMsg">Separate words with commas. New words get a "Spell the word you hear" clue.</span></p>
+  <p class="small" id="spStat"></p><div class="row" id="sq"></div>
   <p class="lbl">Facts Creed is still practicing</p><div class="row" id="mq"></div><p class="small">A missed problem comes back about 3 problems later. Once he gets it right twice, it comes off this list.</p>
   <p class="row" style="margin-top:16px"><button class="bigb alt" id="resetB">Reset all progress</button></p>
   <p class="small">Progress is saved in this browser only.</p>
@@ -160,11 +172,12 @@ const JER=[
  {n:'Messi',num:10,body:'#f7b5cd',trim:'#1b1b1f',txt:'#1b1b1f'},
  {n:'Dak',num:4,body:'#0b2a5b',trim:'#b0b7bc',txt:'#ffffff'},
  {n:'Kyrie',num:11,body:'#ffffff',trim:'#0053bc',txt:'#0053bc'}];
-const GT={story:'Story Problems',bonds:'Ten Takedown',monster:'Monster Munch',race:'Rocket Race',bubbles:'Bubble Pop'};
+const GT={spell:'Spelling Slam',story:'Story Problems',bonds:'Ten Takedown',monster:'Monster Munch',race:'Rocket Race',bubbles:'Bubble Pop'};
 let S={buddy:0,skill:'from10',lvl:{},stars:0,st:{},mute:false};
 try{const v=JSON.parse(localStorage.getItem('creedMath')||'null');if(v&&v.lvl)S=Object.assign(S,v)}catch(e){}
 for(const k of KS){if(!S.lvl[k])S.lvl[k]=1;if(!S.st[k])S.st[k]=[0,0]}
 if(!Array.isArray(S.mq))S.mq=[];if(!S.qn)S.qn=0;
+if(!Array.isArray(S.sq))S.sq=[];if(!S.sn)S.sn=0;if(!S.sp)S.sp=[0,0];
 const save=()=>{try{localStorage.setItem('creedMath',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -284,6 +297,44 @@ function story(n=1){
  ask($('qb'),()=>setTimeout(()=>{if(my!==run)return;n<5?story(n+1):win('You solved every story problem!')},2000),
   {p,story:1,done:()=>s.e(p.ans),pre:`<div class="story">${buddy(undefined,72)}<p class="stxt">${s.t(p.a,p.b)}</p></div><div class="toks">${p.op==='−'?tk(s.c,p.a):tk(s.c,p.a)+'<span class="plus">+</span>'+tk('#fff',p.b)}</div>`});
 }
+const SPD={sat:{s:'The child ___ down.'},dog:{s:'My friend Tom got a ___.'},glad:{s:'I am ___ he has it.'},cost:{s:'The ___ was two dollars.'},
+ milk:{s:'Mom needed ___.',t:'Just one k at the end: m-i-l-k.'},sock:{s:'He put on his ___.',t:'It ends with c-k, like duck and rock.'},
+ street:{s:'Do not cross the ___.',t:'Two e\'s in the middle: s-t-r-ee-t.'},thank:{s:'She said ___ you.',t:'It ends with n-k: t-h-a-n-k.'},
+ needed:{s:'Mom ___ milk.',t:'Two e\'s, then e-d: n-ee-d-e-d.'},resting:{s:'Dad is ___.',t:'It\'s rest + ing: r-e-s-t-i-n-g.'},
+ color:{s:'What ___ is it? It is black.'},friend:{s:'My ___ Tom got a dog.',t:'Sneaky i before e: f-r-i-e-n-d. A fri-END to the END!'}};
+const DEFW=['sat','dog','glad','cost','milk','sock','street','thank','needed','resting','color','friend'];
+const words=()=>Array.isArray(S.words)&&S.words.length?S.words:DEFW;
+function say(t){if(S.mute)return;try{const u=new SpeechSynthesisUtterance(t);u.rate=.8;u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function pickWord(used){S.sn++;const i=S.sq.findIndex(m=>m.due<=S.sn&&!used.includes(m.w)&&words().includes(m.w));if(i>=0)return{w:S.sq[i].w,back:true};
+ const pool=words().filter(w=>!used.includes(w));return{w:pool[R(0,pool.length-1)]||words()[0]}}
+function spTrack(w,ok){S.sp[0]++;if(ok)S.sp[1]++;const m=S.sq.find(x=>x.w===w);
+ if(!ok){if(m){m.need=2;m.due=S.sn+3}else S.sq.push({w,need:2,due:S.sn+3})}else if(m){if(--m.need<=0)S.sq.splice(S.sq.indexOf(m),1);else m.due=S.sn+3}save()}
+const SPK='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#13233a"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#13233a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+function spell(n=1,used=[]){
+ const my=run,pw=pickWord(used),w=pw.w,info=SPD[w]||{},sent=info.s||'Spell the word you hear: ___';used=used.concat(w);
+ const full=sent.replace('___',w);let tries=0,picked=[];
+ const extra=shuf('aeioutckrsnld'.split('').filter(c=>!w.includes(c))).slice(0,2);
+ const tiles=shuf(w.split('').concat(extra));
+ arena.innerHTML=`<p class="goal">Word ${n} of 6</p>${pw.back?'<p class="cb">Comeback word! Let\'s beat it this time.</p>':''}
+  <div class="story"><button class="say" id="sayW" aria-label="Hear the word">${SPK}<span>Hear it</span></button><p class="stxt">${esc(sent).replace('___','<span class="sb" style="min-width:3em"></span>')}</p></div>
+  <div class="slots" id="slots">${w.split('').map(()=>'<i></i>').join('')}</div>
+  <div class="tiles" id="tiles">${tiles.map((c,i)=>`<button class="tile" data-i="${i}">${c}</button>`).join('')}</div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="bigb alt" id="undo">Undo</button><button class="bigb alt" id="clr">Start over</button></div><div class="help"></div>`;
+ const slots=[...$('slots').children],tb=[...$('tiles').children];
+ const paint=()=>{slots.forEach((el,i)=>{el.textContent=picked[i]!=null?tiles[picked[i]]:'';el.className=''});tb.forEach((b,i)=>b.disabled=picked.includes(i))};
+ const sayAll=()=>{say(w);setTimeout(()=>my===run&&say(full),1200)};
+ $('sayW').onclick=sayAll;$('undo').onclick=()=>{picked.pop();paint()};$('clr').onclick=()=>{picked=[];paint()};
+ $('tiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled||picked.length>=w.length)return;picked.push(+b.dataset.i);tone(500+picked.length*40,.06);paint();
+  if(picked.length<w.length)return;const guess=picked.map(i=>tiles[i]).join('');
+  if(guess===w){slots.forEach(el=>el.className='ok');tb.forEach(x=>x.disabled=true);yay();spTrack(w,tries===0);say('Great spelling!');
+   arena.querySelector('.help').innerHTML=`<p class="hint win">${w}! ${tries===0?'First try!':'You got it!'}</p>`;
+   setTimeout(()=>{if(my!==run)return;n<6?spell(n+1,used):win('Spelling Slam champion!')},1600)}
+  else{tries++;oops();if(tries===1)spTrack(w,false);slots.forEach((el,i)=>el.className=guess[i]===w[i]?'ok':'no');
+   const tip=info.t||`Listen again and spell it slowly: ${w.split('').join('-')}.`;
+   arena.querySelector('.help').innerHTML=`<p class="hint">Almost! Green letters are right. ${tries>=2?`<br>Here it is: <b>${w.split('').join(' ')}</b>. `:''}${esc(tip)}</p>`;
+   setTimeout(()=>{if(my!==run)return;picked=picked.filter((p,i)=>guess[i]===w[i]&&picked.slice(0,i).every((q,j)=>guess[j]===w[j]));paint()},1300)}};
+ sayAll();
+}
 function bonds(n=1){
  const my=run,p=pick('from10'),o=p.a-10,t=10-p.b;
  const st=[[`${p.a} is 10 and`,o],[`10 − ${p.b} =`,t],[`${t} + ${o} =`,p.ans]];
@@ -306,17 +357,20 @@ function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, C
 /* screens */
 function show(id){for(const s of['home','play','par'])$(s).classList.toggle('hide',s!==id);window.scrollTo({top:0,behavior:'smooth'})}
 function stop(){run++;clearInterval(timer)}
-function start(g){stop();game=g;$('gTitle').textContent=GT[g];showLvl();show('play');({story,bonds,monster,race,bubbles})[g]()}
+function start(g){stop();game=g;$('gTitle').textContent=GT[g];showLvl();show('play');({spell,story,bonds,monster,race,bubbles})[g]();if(g==='spell')$('lvl').textContent="This week's spelling words"}
 function home(){stop();paint();show('home')}
 function paint(){
  $('starCt').textContent=S.stars;$('muteB').textContent=S.mute?'Sound off':'Sound on';
  $('heroArt').innerHTML=buddy(undefined,110);
  $('buds').innerHTML=JER.map((j,i)=>`<button class="bud" data-b="${i}" aria-pressed="${i===S.buddy}">${buddy(j,64)}<span>${j.n} #${j.num}</span></button>`).join('');
  $('skills').innerHTML=Object.entries(SK).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${k===S.skill}">${v}</button>`).join('');
- $('art4').innerHTML=`<svg viewBox="0 0 150 100" width="150" height="100" aria-hidden="true"><path d="M74 2 84 24 108 10 102 36 136 34 110 54 132 76 100 72 100 98 78 80 56 98 52 74 18 82 38 58 8 40 42 36 36 10 60 24Z" fill="#ffd23f" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(-14 42 60)"><rect x="14" y="42" width="54" height="38" rx="7" fill="#ff5d5d" stroke="#13233a" stroke-width="3"/><path d="M68 42 61 52 68 61 61 71 68 80" fill="#ff5d5d" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="39" y="71" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">10</text></g><g transform="rotate(16 110 56)"><rect x="92" y="38" width="38" height="38" rx="7" fill="#3db7f2" stroke="#13233a" stroke-width="3"/><path d="M92 38 99 48 92 57 99 67 92 76" fill="#3db7f2" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="113" y="67" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">5</text></g><path d="M76 30 80 40 72 38ZM84 82 90 90 80 88ZM70 86 74 94 66 93Z" fill="#13233a"/><path d="M4 22H22M2 30H16M128 92H146M134 84H148" stroke="#13233a" stroke-width="3" stroke-linecap="round"/><text x="75" y="22" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="15" fill="#13233a">POW!</text></svg>`;$('art5').innerHTML=buddy(undefined,84);$('art1').innerHTML=monSVG(92);$('art2').innerHTML=rocket()+comet();
+ $('art4').innerHTML=`<svg viewBox="0 0 150 100" width="150" height="100" aria-hidden="true"><path d="M74 2 84 24 108 10 102 36 136 34 110 54 132 76 100 72 100 98 78 80 56 98 52 74 18 82 38 58 8 40 42 36 36 10 60 24Z" fill="#ffd23f" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><g transform="rotate(-14 42 60)"><rect x="14" y="42" width="54" height="38" rx="7" fill="#ff5d5d" stroke="#13233a" stroke-width="3"/><path d="M68 42 61 52 68 61 61 71 68 80" fill="#ff5d5d" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="39" y="71" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">10</text></g><g transform="rotate(16 110 56)"><rect x="92" y="38" width="38" height="38" rx="7" fill="#3db7f2" stroke="#13233a" stroke-width="3"/><path d="M92 38 99 48 92 57 99 67 92 76" fill="#3db7f2" stroke="#13233a" stroke-width="3" stroke-linejoin="round"/><text x="113" y="67" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fff">5</text></g><path d="M76 30 80 40 72 38ZM84 82 90 90 80 88ZM70 86 74 94 66 93Z" fill="#13233a"/><path d="M4 22H22M2 30H16M128 92H146M134 84H148" stroke="#13233a" stroke-width="3" stroke-linecap="round"/><text x="75" y="22" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="15" fill="#13233a">POW!</text></svg>`;$('art5').innerHTML=buddy(undefined,84);
+ $('art6').innerHTML='<div class="mini">'+'SLAM'.split('').map((c,i)=>`<i style="transform:rotate(${[-8,5,-4,9][i]}deg)">${c}</i>`).join('')+'</div>';$('art1').innerHTML=monSVG(92);$('art2').innerHTML=rocket()+comet();
  $('art3').innerHTML=`<svg viewBox="0 0 120 90" width="130" height="96" aria-hidden="true">${[[30,55,24,200],[78,38,28,330],[96,74,14,50]].map(([x,y,r,h])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="hsl(${h} 85% 75%)" stroke="#13233a" stroke-width="3"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/5}" fill="#fff"/>`).join('')}</svg>`;
  $('shelf').innerHTML=Array.from({length:12},(_,i)=>planet(i,i<Math.floor(S.stars/3))).join('');
  $('mq').innerHTML=S.mq.length?S.mq.map(m=>`<span class="chip">${m.a} ${m.op} ${m.b}</span>`).join(''):'<span>None right now. Nice!</span>';
+ $('wl').value=words().join(', ');$('spStat').textContent=S.sp[0]?`Spelling: ${Math.round(S.sp[1]/S.sp[0]*100)}% right on the first try (${S.sp[0]} words). Words still practicing:`:'Spelling: no words played yet.';
+ $('sq').innerHTML=S.sq.map(m=>`<span class="chip">${esc(m.w)}</span>`).join('');
  $('ptab').innerHTML=KS.map(k=>{const[t,c]=S.st[k];return`<tr><td>${SK[k]}</td><td class="n">${t}</td><td class="n">${t?Math.round(c/t*100)+'%':'–'}</td><td class="n">${S.lvl[k]}</td></tr>`}).join('');
 }
 $('home').onclick=e=>{const b=e.target.closest('[data-b],[data-s],[data-g]');if(!b)return;
@@ -324,8 +378,9 @@ $('home').onclick=e=>{const b=e.target.closest('[data-b],[data-s],[data-g]');if(
 $('backB').onclick=home;$('backP').onclick=home;
 $('parB').onclick=()=>{stop();paint();show('par')};
 $('muteB').onclick=()=>{S.mute=!S.mute;save();paint();tone(600,.1)};
+$('wlSave').onclick=()=>{const v=$('wl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.words=v.length?[...new Set(v)]:null;S.sq=[];save();paint();$('wlMsg').textContent='Saved!'};
 let armed=false;$('resetB').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase stars and levels';setTimeout(()=>{armed=false;e.target.textContent='Reset all progress'},4000);return}
- S.stars=0;for(const k of KS){S.lvl[k]=1;S.st[k]=[0,0]}S.mq=[];S.qn=0;save();armed=false;e.target.textContent='Reset all progress';paint()};
+ S.stars=0;for(const k of KS){S.lvl[k]=1;S.st[k]=[0,0]}S.mq=[];S.qn=0;S.sq=[];S.sp=[0,0];save();armed=false;e.target.textContent='Reset all progress';paint()};
 paint();
 }
 </script>
