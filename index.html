@@ -130,6 +130,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .tile{width:clamp(48px,11vw,62px);height:clamp(48px,11vw,62px);border-radius:14px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:clamp(28px,6vw,36px);font-weight:800;color:var(--ink)}
 .tile:disabled{opacity:.25;box-shadow:none;transform:translateY(4px)}
 .mini{display:flex;gap:4px}.mini i{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-style:normal;font-weight:800;font-size:20px}
+.cd{font-weight:800;font-size:22px;color:var(--cab);margin:0 0 4px!important}
 .end{text-align:center;display:grid;justify-items:center;gap:6px;padding-top:20px}.end p{font-size:19px;margin:0 0 10px;max-width:34em}
 .bigb{min-height:56px;padding:6px 24px;border-radius:18px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:20px;color:var(--ink)}.bigb.alt{background:#fff}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -350,15 +351,19 @@ function bonds(n=1){
  draw();
 }
 function confetti(){const cs=['#ff5d5d','#ffd23f','#3db7f2','#22a866','#ff4fa3'];for(let i=0;i<40;i++){const d=document.createElement('i');d.className='conf';d.style.left=R(0,100)+'vw';d.style.background=cs[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
-function endScreen(h,p,art){arena.innerHTML=`<div class="end">${art}<h2>${h}</h2><p>${p}</p><div class="row" style="justify-content:center"><button class="bigb" id="again">Play again</button><button class="bigb alt" id="other">Pick another game</button></div></div>`;
- $('again').onclick=()=>start(game);$('other').onclick=home}
+const ORDER=['bonds','spell','story','monster','race','bubbles'];let cdT=null;
+function endScreen(h,p,art,same){const nx=same?game:ORDER[(ORDER.indexOf(game)+1)%ORDER.length],my=run;let n=6;
+ arena.innerHTML=`<div class="end">${art}<h2>${h}</h2><p>${p}</p><p class="cd" id="cd"></p><div class="row" style="justify-content:center"><button class="bigb" id="go">${same?'Rematch now':'Go now'}</button><button class="bigb alt" id="again">${same?'Pick another game':'Play again'}</button></div></div>`;
+ const tick=()=>{if(my!==run)return clearInterval(cdT);$('cd').textContent=`${same?'Rematch':'Next up: '+GT[nx]} in ${n}…`;if(n--<=0){clearInterval(cdT);start(nx)}};
+ clearInterval(cdT);tick();cdT=setInterval(tick,1000);
+ $('go').onclick=()=>start(nx);$('again').onclick=same?home:()=>start(game)}
 function win(msg){S.stars++;save();paint();confetti();fanfare();
  endScreen(msg,`Way to go, Creed! You earned a star. That's ${S.stars} so far.${S.stars%3===0?' A new planet just lit up on your shelf!':` ${3-S.stars%3} more to light the next planet.`}`,buddy(undefined,130))}
-function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, Creed! Every try makes your brain stronger. Want a rematch?',comet())}
+function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, Creed! Every try makes your brain stronger. Want a rematch?',comet(),true)}
 
 /* screens */
 function show(id){for(const s of['home','play','par'])$(s).classList.toggle('hide',s!==id);$('homeTop').classList.toggle('hide',id==='home');$('homeF').classList.toggle('hide',id==='home');window.scrollTo({top:0,behavior:'smooth'})}
-function stop(){run++;clearInterval(timer)}
+function stop(){run++;clearInterval(timer);clearInterval(cdT)}
 function start(g){stop();game=g;$('gTitle').textContent=GT[g];showLvl();show('play');({spell,story,bonds,monster,race,bubbles})[g]();if(g==='spell')$('lvl').textContent="This week's spelling words"}
 function home(){stop();paint();show('home')}
 function paint(){
