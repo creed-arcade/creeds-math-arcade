@@ -33,10 +33,11 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .top h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;color:#fff;text-shadow:0 3px 0 var(--cab2)}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .pill,.tbtn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 16px;min-height:44px;font-weight:800;color:var(--ink)}
-.pill{background:var(--sun)}.pill svg{width:22px;height:22px;color:#e08a00}.tbtn{background:rgba(255,255,255,.92)}
+.pill{background:var(--sun)}#homeTop{background:var(--ink);color:#fff}
+.fhome{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:8;min-height:56px;padding:6px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:19px;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}.pill svg{width:22px;height:22px;color:#e08a00}.tbtn{background:rgba(255,255,255,.92)}
 </style>
 <header class="top"><h1>Creed's Math Arcade</h1>
- <div class="tools"><span class="pill" aria-label="Stars"><svg><use href="#star"/></svg><b id="starCt">0</b></span><button class="tbtn" id="muteB">Sound on</button><button class="tbtn" id="parB">Grown-ups</button></div>
+ <div class="tools"><button class="tbtn hide" id="homeTop">Home</button><span class="pill" aria-label="Stars"><svg><use href="#star"/></svg><b id="starCt">0</b></span><button class="tbtn" id="muteB">Sound on</button><button class="tbtn" id="parB">Grown-ups</button></div>
 </header>
 
 <style>
@@ -59,6 +60,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .shelf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.shelf svg{width:40px;height:40px}
 .small{font-size:14px;opacity:.75;margin:4px 0 0}
 </style>
+<button class="fhome hide" id="homeF" aria-label="Go to the home screen">⌂ Home</button>
 <main class="cab"><div class="marq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="scr" id="scr">
  <section id="home">
@@ -143,7 +145,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0 16px}th,td{text-align:le
 .tips{background:#eef8ff;border-radius:16px;padding:12px 18px}.tips li{margin:4px 0}
 </style>
  <section id="par" class="hide">
-  <div class="pbar"><button class="back" id="backP">← Back to games</button><b style="font-size:22px">Grown-ups corner</b><span></span></div>
+  <div class="pbar"><button class="back" id="backP">← Home</button><b style="font-size:22px">Grown-ups corner</b><span></span></div>
   <p style="margin:0">How Creed is doing. Levels go up after 4 right answers in a row and ease off after 2 misses in a row, so practice stays just-right hard.</p>
   <table><thead><tr><th>Skill</th><th class="n">Tried</th><th class="n">Right first try</th><th class="n">Level (1–5)</th></tr></thead><tbody id="ptab"></tbody></table>
   <div class="tips" style="margin-bottom:12px"><b>Matched to Creed's class:</b> Chapter 7, Subtraction Within 20, "Subtract from 10." Level 1 is exactly his worksheets (teen numbers minus 8 or 9). Level 2 adds minus 7, level 3 minus 6, and levels 4–5 go down to minus 3, which is likely where the chapter heads next.</div>
@@ -355,7 +357,7 @@ function win(msg){S.stars++;save();paint();confetti();fanfare();
 function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, Creed! Every try makes your brain stronger. Want a rematch?',comet())}
 
 /* screens */
-function show(id){for(const s of['home','play','par'])$(s).classList.toggle('hide',s!==id);window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){for(const s of['home','play','par'])$(s).classList.toggle('hide',s!==id);$('homeTop').classList.toggle('hide',id==='home');$('homeF').classList.toggle('hide',id==='home');window.scrollTo({top:0,behavior:'smooth'})}
 function stop(){run++;clearInterval(timer)}
 function start(g){stop();game=g;$('gTitle').textContent=GT[g];showLvl();show('play');({spell,story,bonds,monster,race,bubbles})[g]();if(g==='spell')$('lvl').textContent="This week's spelling words"}
 function home(){stop();paint();show('home')}
@@ -375,7 +377,7 @@ function paint(){
 }
 $('home').onclick=e=>{const b=e.target.closest('[data-b],[data-s],[data-g]');if(!b)return;
  if(b.dataset.b){S.buddy=+b.dataset.b;save();paint();tone(520,.1)}else if(b.dataset.s){S.skill=b.dataset.s;save();paint();tone(520,.1)}else start(b.dataset.g)};
-$('backB').onclick=home;$('backP').onclick=home;
+$('backB').onclick=home;$('backP').onclick=home;$('homeTop').onclick=home;$('homeF').onclick=home;
 $('parB').onclick=()=>{stop();paint();show('par')};
 $('muteB').onclick=()=>{S.mute=!S.mute;save();paint();tone(600,.1)};
 $('wlSave').onclick=()=>{const v=$('wl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.words=v.length?[...new Set(v)]:null;S.sq=[];save();paint();$('wlMsg').textContent='Saved!'};
