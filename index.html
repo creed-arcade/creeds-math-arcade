@@ -179,7 +179,7 @@ const JER=[
  {n:'Messi',num:10,body:'#f7b5cd',trim:'#1b1b1f',txt:'#1b1b1f'},
  {n:'Dak',num:4,body:'#0b2a5b',trim:'#b0b7bc',txt:'#ffffff'},
  {n:'Kyrie',num:11,body:'#ffffff',trim:'#0053bc',txt:'#0053bc'}];
-const UNL=[0,2,4,6,8];const open_=i=>S.stars>=UNL[i];
+const UNL=[0,5,10,15,25];const open_=i=>S.stars>=UNL[i];
 const GT={spell:'Spelling Slam',story:'Story Problems',bonds:'Ten Takedown',monster:'Monster Munch',race:'Rocket Race',bubbles:'Bubble Pop'};
 let S={buddy:0,skill:'from10',lvl:{},stars:0,st:{},mute:false};
 try{const v=JSON.parse(localStorage.getItem('creedMath')||'null');if(v&&v.lvl)S=Object.assign(S,v)}catch(e){}
