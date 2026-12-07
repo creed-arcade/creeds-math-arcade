@@ -98,6 +98,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .frames{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .tf{display:grid;grid-template-columns:repeat(5,26px);gap:5px;padding:7px;border:3px solid var(--ink);border-radius:10px;background:#fff}
 .tf i{width:26px;height:26px;border-radius:50%;background:#ebe6da;position:relative}.tf i.a{background:var(--cab)}.tf i.b{background:#3db7f2}
+.tf i.xb{background:#3db7f2;opacity:.35}.tf i.xb::after{content:"";position:absolute;left:-3px;right:-3px;top:11px;height:4px;background:var(--ink);transform:rotate(-45deg)}
 .tf i.x{background:var(--cab);opacity:.35}.tf i.x::after{content:"";position:absolute;left:-3px;right:-3px;top:11px;height:4px;background:var(--ink);transform:rotate(-45deg)}
 .stage{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:6px 4%;position:relative;min-height:150px}
 .side{display:grid;justify-items:center;font-weight:800}
@@ -135,6 +136,12 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-of
 .mini{display:flex;gap:4px}.mini i{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#ffe3a3;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-style:normal;font-weight:800;font-size:20px}
 .cd{font-weight:800;font-size:22px;color:var(--cab);margin:0 0 4px!important}
 .unl{display:grid;justify-items:center;margin-bottom:14px;background:#fff3c4;border:4px dashed var(--cab);border-radius:22px;padding:10px 26px;animation:pop .6s 2}.unl b{font-size:24px;color:var(--cab)}.unl span{font-weight:800;font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:330px;margin:6px auto 0}
+.pk{min-height:62px;font-size:32px;font-weight:800;border-radius:16px;background:#fff;border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);color:var(--ink)}
+.pk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.pk.go{background:var(--good);color:#fff;font-size:22px}.pk.del{background:#ffe0ea;font-size:26px}.pk:disabled{opacity:.4}
+.blank.right{background:#c9f2db;border-color:var(--good)}.blank.bad,.sb.bad{background:#ffd6d6;border-color:var(--cab);animation:shake .35s}
+.mth{text-align:center;font-weight:800;color:var(--cab);margin:0 0 2px;font-size:18px}
+@media(max-width:600px){.pk{min-height:54px;font-size:28px}}
 .end{text-align:center;display:grid;justify-items:center;gap:6px;padding-top:20px}.end p{font-size:19px;margin:0 0 10px;max-width:34em}
 .bigb{min-height:56px;padding:6px 24px;border-radius:18px;background:var(--sun);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:20px;color:var(--ink)}.bigb.alt{background:#fff}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
@@ -153,7 +160,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0 16px}th,td{text-align:le
   <div class="pbar"><button class="back" id="backP">← Home</button><b style="font-size:22px">Grown-ups corner</b><span></span></div>
   <p style="margin:0">How Creed is doing. Levels go up after 4 right answers in a row and ease off after 2 misses in a row, so practice stays just-right hard.</p>
   <table><thead><tr><th>Skill</th><th class="n">Tried</th><th class="n">Right first try</th><th class="n">Level (1–5)</th></tr></thead><tbody id="ptab"></tbody></table>
-  <div class="tips" style="margin-bottom:12px"><b>Matched to Creed's class:</b> Chapter 7, Subtraction Within 20, "Subtract from 10." Level 1 is exactly his worksheets (teen numbers minus 8 or 9). Level 2 adds minus 7, level 3 minus 6, and levels 4–5 go down to minus 3, which is likely where the chapter heads next.</div>
+  <div class="tips" style="margin-bottom:12px"><b>Matched to Creed's class:</b> "This week's homework" uses the exact problems from Chapter 7-2 (Subtract from 10, Part 2) and 7-3 (Subtract the Ones First) for 3 of every 4 problems. The rest review earlier skills. Ten Takedown switches between both methods. Answers are typed on a number pad, so tapping around won't find them.</div>
   <div class="tips"><b>Ideas borrowed from the big math sites</b><ul>
    <li><b>Prodigy:</b> math powers a battle with a character you pick, and difficulty adapts → Monster Munch, buddies, auto-levels.</li>
    <li><b>Education.com:</b> short themed races and matching drills → Rocket Race.</li>
@@ -161,7 +168,8 @@ table{width:100%;border-collapse:collapse;margin:10px 0 16px}th,td{text-align:le
    <li><b>Math Playground / Coolmath4Kids:</b> many small games with bright visuals → Bubble Pop, the planet shelf.</li></ul></div>
   <p class="lbl">This week's spelling words</p>
   <textarea id="wl" rows="2" style="width:100%;font:inherit;font-size:17px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)" aria-label="Spelling words, separated by commas"></textarea>
-  <p class="small" style="margin:8px 0 4px">Always practice these words (every round):</p><input id="fl" style="width:100%;min-height:44px;font:inherit;font-size:17px;padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)" aria-label="Words to practice every round">
+  <p class="small" style="margin:8px 0 4px">Review words from before (2 per round):</p><input id="ol" style="width:100%;min-height:44px;font:inherit;font-size:17px;padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)" aria-label="Review words from before">
+  <p class="small" style="margin:8px 0 4px">Always practice these words (3 per round):</p><input id="fl" style="width:100%;min-height:44px;font:inherit;font-size:17px;padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)" aria-label="Words to practice every round">
   <p class="row" style="align-items:center;margin:6px 0 0"><button class="bigb alt" id="wlSave" style="min-height:44px;font-size:17px">Save words</button><span class="small" id="wlMsg">Separate words with commas. New words get a "Spell the word you hear" clue.</span></p>
   <p class="small" id="spStat"></p><div class="row" id="sq"></div>
   <p class="lbl">Facts Creed is still practicing</p><div class="row" id="mq"></div><p class="small">A missed problem comes back about 3 problems later. Once he gets it right twice, it comes off this list.</p>
@@ -172,20 +180,28 @@ table{width:100%;border-collapse:collapse;margin:10px 0 16px}th,td{text-align:le
 
 <script>
 {
-const SK={from10:'Subtract from 10 (homework!)',add10:'Add to 10',add20:'Add to 20',sub20:'Take away to 20',mix:'Mix it up'};
-const KS=['from10','add10','add20','sub20'];
+const SK={hw:"This week's homework",from10:'Subtract from 10',ones1:'Ones first',add10:'Add to 10',add20:'Add to 20',sub20:'Take away to 20',mix:'Mix it up'};
+const KS=['from10','ones1','add10','add20','sub20'];
+const HW=[[14,6],[13,7],[15,6],[11,5],[12,4],[14,5],[13,6],[12,7],[11,6],[16,7],[12,6],[11,2],[13,4],[12,5],[11,4],[15,7],[11,3],[14,7],[12,3],[12,2],[14,4],[11,8],[13,8],[18,9],[16,9],[15,8],[13,5],[12,9],[14,8],[11,9],[11,7],[16,8],[14,9]];
 const JER=[
- {n:'Wemby',num:1,body:'#1b1b1f',trim:'#c4ced4',txt:'#ffffff'},
  {n:'Cooper Flagg',num:32,body:'#0053bc',trim:'#ffffff',txt:'#ffffff'},
- {n:'Messi',num:10,body:'#f7b5cd',trim:'#1b1b1f',txt:'#1b1b1f'},
+ {n:'Wemby',num:1,body:'#1b1b1f',trim:'#c4ced4',txt:'#ffffff'},
  {n:'Dak',num:4,body:'#0b2a5b',trim:'#b0b7bc',txt:'#ffffff'},
+ {n:'CeeDee Lamb',num:88,body:'#ffffff',trim:'#869397',txt:'#041e42'},
+ {n:'Messi',num:10,body:'#f7b5cd',trim:'#1b1b1f',txt:'#1b1b1f'},
+ {n:'George Pickens',num:3,body:'#a5acaf',trim:'#041e42',txt:'#041e42'},
  {n:'Luka',num:77,body:'#552583',trim:'#fdb927',txt:'#fdb927'},
+ {n:'Caleb Williams',num:18,body:'#0b162a',trim:'#c83803',txt:'#c83803'},
+ {n:'Mahomes',num:15,body:'#e31837',trim:'#ffb81c',txt:'#ffffff'},
  {n:'Kyrie',num:11,body:'#ffffff',trim:'#0053bc',txt:'#0053bc'},
+ {n:'LeBron',num:23,body:'#006bb6',trim:'#ed174c',txt:'#ffffff'},
  {n:'Steph Curry',num:30,body:'#1d428a',trim:'#ffc72c',txt:'#ffc72c'}];
-const UNL=[0,5,10,15,20,25,30];const open_=i=>S.stars>=UNL[i];
+const UNL=[0,4,8,12,16,20,24,28,32,36,40,50];const open_=i=>S.stars>=UNL[i];
 const GT={spell:'Spelling Slam',story:'Story Problems',bonds:'Ten Takedown',monster:'Monster Munch',race:'Rocket Race',bubbles:'Bubble Pop'};
-let S={buddy:0,skill:'from10',lvl:{},stars:0,st:{},mute:false};
+let S={buddy:0,skill:'hw',lvl:{},stars:0,st:{},mute:false};
 try{const v=JSON.parse(localStorage.getItem('creedMath')||'null');if(v&&v.lvl)S=Object.assign(S,v)}catch(e){}
+if(S.v!==2){S.v=2;S.stars=0;S.buddy=0;S.skill='hw';S.words=null;S.focus=null;S.old=null;S.sq=[]}
+if(!SK[S.skill])S.skill='hw';
 for(const k of KS){if(!S.lvl[k])S.lvl[k]=1;if(!S.st[k])S.st[k]=[0,0]}
 if(!Array.isArray(S.mq))S.mq=[];if(!S.qn)S.qn=0;
 if(!(S.stars>=UNL[S.buddy]))S.buddy=0;
@@ -214,16 +230,17 @@ const planet=(i,lit)=>{const h=(i*47)%360;return`<svg viewBox="0 0 40 40" aria-l
 
 /* problems */
 function gen(sk){
- if(sk==='mix')sk=KS[R(0,3)];
+ if(sk==='hw'){if(Math.random()<.75){const[a,b]=HW[R(0,HW.length-1)];return{a,b,op:'−',sk:b>a-10?(R(0,1)?'from10':'ones1'):'sub20',ans:a-b,q:`${a} − ${b}`}}sk=['add10','add20','sub20','from10'][R(0,3)]}
+ if(sk==='mix')sk=KS[R(0,KS.length-1)];
  const L=S.lvl[sk];let a,b,op='+';
  if(sk==='add10'){const m=Math.min(10,4+L*2);a=R(0,m);b=R(0,m-a)}
  else if(sk==='add20'){const m=10+L*2;a=R(2,Math.min(10,m-1));b=R(Math.max(1,11-a),m-a);if(R(0,1))[a,b]=[b,a]}
- else if(sk==='from10'){op='−';const bs=[[9,8],[9,8,7],[9,8,7,6],[9,8,7,6,5],[9,8,7,6,5,4,3]][L-1];b=bs[R(0,bs.length-1)];a=10+R(1,b-1)}
+ else if(sk==='from10'||sk==='ones1'){op='−';const bs=[[9,8],[9,8,7],[9,8,7,6],[9,8,7,6,5],[9,8,7,6,5,4,3]][L-1];b=bs[R(0,bs.length-1)];a=10+R(1,b-1)}
  else{op='−';const m=10+L*2;a=R(5,m);b=R(1,Math.min(a,L<3?9:a))}
  return{a,b,op,sk,ans:op==='+'?a+b:a-b,q:`${a} ${op} ${b}`};
 }
 const BACK='<p class="cb">Comeback problem! Let\'s beat it this time.</p>';
-function pick(sk){S.qn++;const w=sk==='mix'?null:sk,i=S.mq.findIndex(m=>m.due<=S.qn&&(!w||m.sk===w));
+function pick(sk){S.qn++;const w=sk==='mix'||sk==='hw'?null:sk,i=S.mq.findIndex(m=>m.due<=S.qn&&(!w||m.sk===w));
  if(i<0)return gen(sk);const m=S.mq[i];return{a:m.a,b:m.b,op:m.op,sk:m.sk,q:`${m.a} ${m.op} ${m.b}`,ans:m.op==='+'?m.a+m.b:m.a-m.b,back:true}}
 function track(p,ok){const k=p.a+p.op+p.b,m=S.mq.find(x=>x.k===k);
  if(!ok){if(m){m.need=2;m.due=S.qn+3}else{S.mq.push({k,a:p.a,b:p.b,op:p.op,sk:p.sk,need:2,due:S.qn+3});if(S.mq.length>20)S.mq.shift()}}
@@ -236,10 +253,13 @@ function record(sk,ok){
  else{streak[sk]=0;miss[sk]=(miss[sk]||0)+1;if(miss[sk]>=2&&S.lvl[sk]>1){S.lvl[sk]--;miss[sk]=0}}
  save();showLvl();
 }
-const curL=()=>S.skill==='mix'?Math.round(KS.reduce((t,k)=>t+S.lvl[k],0)/4):S.lvl[S.skill];
-function showLvl(){$('lvl').textContent=`${SK[S.skill]} · Level ${curL()}`}
+const curL=()=>S.skill==='hw'?2:S.skill==='mix'?Math.round(KS.reduce((t,k)=>t+S.lvl[k],0)/KS.length):S.lvl[S.skill];
+function showLvl(){$('lvl').textContent=S.skill==='hw'?"This week's homework (Ch. 7)":`${SK[S.skill]} · Level ${curL()}`}
 const bond=(top,l,r)=>`<div class="bond" aria-label="Number bond"><b class="bt">${top}</b><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M60 2 30 38M60 2 90 38" stroke="#13233a" stroke-width="3"/></svg><span class="bl">${l}</span><span class="br">${r}</span></div>`;
 function frame(p){
+ if(p.sk==='ones1'&&p.a>10&&p.b>p.a-10){const o=p.a-10,r=p.b-o;
+  const f1='<div class="tf">'+Array.from({length:10},(_,i)=>`<i class="${i<10-r?'a':'x'}"></i>`).join('')+'</div>',f2='<div class="tf">'+Array.from({length:10},(_,i)=>`<i class="${i<o?'xb':''}"></i>`).join('')+'</div>';
+  return`<p class="hint">Split ${p.b} into ${o} and ${r}. Take away the ${o} extra first to make 10. Then take ${r} more from 10.</p><div class="frames">${bond(p.b,o,r)}${f1}${f2}</div>`}
  if(p.sk==='from10'){const o=p.a-10;
   const f1='<div class="tf">'+Array.from({length:10},(_,i)=>`<i class="${i<10-p.b?'a':'x'}"></i>`).join('')+'</div>',f2='<div class="tf">'+Array.from({length:10},(_,i)=>`<i class="${i<o?'b':''}"></i>`).join('')+'</div>';
   return`<p class="hint">Split ${p.a} into 10 and ${o}. Take ${p.b} from the 10 to get ${10-p.b}. Then add the ${o} back on.</p><div class="frames">${bond(p.a,10,o)}${f1}${f2}</div>`}
@@ -248,14 +268,26 @@ function frame(p){
  const m=p.op==='+'?`${p.a} red dots and ${p.b} blue dots. Count them all!`:`Start with ${p.a}. ${p.b} are crossed out. How many are left?`;
  return`<p class="hint">${m}</p><div class="frames">${h}</div>`;
 }
+const PAD='<div class="pad">'+['1','2','3','4','5','6','7','8','9','del','0','ok'].map(k=>`<button class="pk${k==='ok'?' go':k==='del'?' del':''}" data-k="${k}" aria-label="${k==='del'?'Erase':k==='ok'?'Check answer':k}">${k==='del'?'⌫':k==='ok'?'Check':k}</button>`).join('')+'</div>';
+let keyH=null;document.addEventListener('keydown',e=>{if(keyH&&!e.target.closest('input,textarea'))keyH(e)});
+function bindPad(root,blankFn,check){let v='',dead=false;
+ const show=()=>{const b=blankFn();if(b)b.textContent=v};
+ const press=k=>{if(dead)return;if(k==='del')v=v.slice(0,-1);else if(k==='ok'){if(!v)return;if(check(+v)==='done'){dead=true;return}v=''}else if(v.length<2){v+=k;tone(420+v.length*80,.05)}show()};
+ root.querySelector('.pad').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled)press(b.dataset.k)};
+ keyH=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter')press('ok')};
+ show()}
+const flash=b=>{if(!b)return;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')};
 function ask(box,onRight,o={}){
- const p=o.p||pick(S.skill);let missed=false;
- const eq=`<div class="q${o.story?' sq':''}">${p.q} = <span class="blank"></span></div>`;
- box.innerHTML=`${p.back?BACK:''}${o.pre||''}${o.story?`<div class="eqh" hidden>${eq}</div>`:eq}<div class="ch">${opts(p.ans).map(v=>`<button class="c" data-v="${v}">${v}</button>`).join('')}</div><div class="help"></div>`;
- box.querySelector('.ch').onclick=e=>{const b=e.target.closest('.c');if(!b||b.disabled)return;
-  if(+b.dataset.v===p.ans){b.classList.add('ok');if(o.story)box.querySelector('.eqh').hidden=false;box.querySelector('.blank').textContent=p.ans;box.querySelectorAll('.c').forEach(x=>x.disabled=true);
-   if(!missed)track(p,true);record(p.sk,!missed);yay();if(o.done)box.querySelector('.help').innerHTML=`<p class="hint win">${o.done(p)}</p>`;onRight()}
-  else{b.classList.add('no');b.disabled=true;oops();if(!missed){missed=true;track(p,false);box.querySelector('.help').innerHTML=frame(p)}}};
+ const p=o.p||pick(S.skill);let miss=0;
+ const eq=`<div class="q${o.story?' sq':''}">${p.q} = <span class="blank${o.story?' right':''}">${o.story?p.ans:''}</span></div>`;
+ box.innerHTML=`${p.back?BACK:''}${o.pre||''}${o.story?`<div class="eqh" hidden>${eq}</div><div class="q sq">Answer: <span class="blank" id="ab"></span></div>`:eq}${PAD}<div class="help"></div>`;
+ const bl=()=>o.story?box.querySelector('#ab'):box.querySelector('.blank');
+ bindPad(box,bl,n=>{const b=bl();
+  if(n===p.ans){b.classList.add('right');box.querySelectorAll('.pk').forEach(x=>x.disabled=true);if(o.story)box.querySelector('.eqh').hidden=false;
+   if(!miss)track(p,true);record(p.sk,!miss);yay();if(o.done)box.querySelector('.help').innerHTML=`<p class="hint win">${o.done(p)}</p>`;onRight();return 'done'}
+  miss++;oops();flash(b);if(miss===1)track(p,false);
+  box.querySelector('.help').innerHTML=(miss>=2?`<p class="hint">The answer is <b>${p.ans}</b>. Type ${p.ans} and tap Check.</p>`:'<p class="hint">Not quite. Look at the picture and try again.</p>')+frame(p);
+  return 'clear'});
 }
 
 /* games */
@@ -271,13 +303,13 @@ function race(){
  const my=run,N=10;let me=0,co=0;
  arena.innerHTML=`<div class="track"><div class="lane"><span class="rk" id="rkMe">${rocket()}</span><span class="tag">${nm()}</span></div><div class="lane"><span class="rk" id="rkCo">${comet()}</span><span class="tag">Comet</span></div><div class="flag"></div></div><div id="qb"></div>`;
  const pos=()=>{for(const[id,v]of[['rkMe',me],['rkCo',co]]){const f=v/N;$(id).style.left=`calc(${f*100}% - ${f*80}px)`}};
- timer=setInterval(()=>{if(my!==run)return clearInterval(timer);co++;pos();if(co>=N){clearInterval(timer);lose()}},[9000,8000,7000,6200,5500][curL()-1]);
+ timer=setInterval(()=>{if(my!==run)return clearInterval(timer);co++;pos();if(co>=N){clearInterval(timer);lose()}},[11000,10000,9000,8000,7000][curL()-1]);
  const next=()=>ask($('qb'),()=>{me++;pos();if(me>=N){clearInterval(timer);setTimeout(()=>my===run&&win('Your rocket won the race!'),500)}else setTimeout(()=>my===run&&next(),600)});
  next();
 }
 function expr(v,op){if(op==='f'){for(const b of shuf([9,8,7,6,5])){const a=v+b;if(a>=11&&a<=18&&a-10<b)return`${a} − ${b}`}op='−'}if(op==='−'){const b=R(1,9);return`${v+b} − ${b}`}const a=R(0,v);return`${a} + ${v-a}`}
 function bubbles(round=1){
- const my=run,p=gen(S.skill),T=p.ans,op=S.skill==='from10'?'f':S.skill==='sub20'?'−':S.skill==='mix'?null:'+';
+ const my=run,p=gen(S.skill),T=p.ans,op=['from10','ones1','hw'].includes(S.skill)?'f':S.skill==='sub20'?'−':S.skill==='mix'?null:'+';
  const items=[],seen=new Set();
  const add=(v,ok)=>{for(let k=0;k<20;k++){const o=op||['+','−','f'][R(0,2)],t=expr(v,o);if(!seen.has(t)){seen.add(t);items.push({t,ok,v,o});return}}};
  for(let i=0;i<3;i++)add(T,true);
@@ -295,6 +327,7 @@ const STS=[
  {c:'#22a866',t:(a,b)=>`${a} kids were playing at the park. ${b} kids went home. How many kids are still playing?`,e:n=>`You got it! ${n} kids are still playing.`},
  {c:'#ffd23f',t:(a,b)=>`Creed had ${a} stickers. He gave ${b} to his sister. How many stickers does Creed have now?`,e:n=>`Nice! Creed has ${n} stickers now.`},
  {c:'#ff8a3d',t:(a,b)=>`Creed's team scored ${a} goals. The other team scored ${b}. How many more goals did Creed's team score?`,e:n=>`Goal! Creed's team scored ${n} more.`},
+ {c:'#dfe6ee',t:(a,b)=>`${a} pelicans are on the beach. ${b} of them fly away. How many pelicans are left on the beach?`,e:n=>`Yes! ${n} pelicans are left on the beach.`},
  {c:'#7a5cff',t:(a,b)=>`Mom baked ${a} muffins. The family ate ${b}. How many muffins are left?`,e:n=>`Correct! ${n} muffins are left.`}];
 const STA=[
  {c:'#8a94a6',t:(a,b)=>`Creed found ${a} cool rocks. Then he found ${b} more. How many rocks does he have now?`,e:n=>`Awesome! Creed has ${n} rocks.`},
@@ -314,12 +347,25 @@ const SPD={sat:{s:'The child ___ down.'},dog:{s:'My friend Tom got a ___.'},glad
  street:{s:'Do not cross the ___.',t:'Two e\'s in the middle: s-t-r-ee-t.'},thank:{s:'She said ___ you.',t:'It ends with n-k: t-h-a-n-k.'},
  needed:{s:'Mom ___ milk.',t:'Two e\'s, then e-d: n-ee-d-e-d.'},resting:{s:'Dad is ___.',t:'It\'s rest + ing: r-e-s-t-i-n-g.'},
  color:{s:'What ___ is it? It is black.'},friend:{s:'My ___ Tom got a dog.',t:'Sneaky i before e: f-r-i-e-n-d. A fri-END to the END!'}};
-const DEFW=['sat','dog','glad','cost','milk','sock','street','thank','needed','resting','color','friend'];
+Object.assign(SPD,{up:{s:'The kite went ___ in the sky.'},but:{s:'I like cats, ___ I love dogs.'},set:{s:'Please ___ the table.'},man:{s:'The ___ waved at us.'},
+ them:{s:'I gave ___ a snack.',t:'It starts like the, then e-m: t-h-e-m.'},need:{s:'I ___ a drink of water.',t:'Two e\'s in the middle: n-ee-d.'},
+ block:{s:'He built a tower with a ___.',t:'b-l at the start, c-k at the end: b-l-o-c-k.'},stomp:{s:'Do not ___ in the mud!',t:'s-t at the start, m-p at the end: s-t-o-m-p.'},
+ going:{s:'We are ___ to the park.',t:'It\'s go + ing: g-o-i-n-g.'},upset:{s:'The baby was ___.',t:'Two little words: up + set!'},
+ come:{s:'Please ___ here.',t:'Sneaky e at the end: c-o-m-e.'},there:{s:'The ball is over ___.',t:'There has "here" inside it: t + here!'}});
+const DEFW=['up','but','set','man','them','need','block','stomp','going','upset','come','there'];
+const OLDW=['sat','dog','glad','cost','milk','sock','street','thank','needed','resting','color','friend'];
 const words=()=>Array.isArray(S.words)&&S.words.length?S.words:DEFW;
-const focus=()=>(Array.isArray(S.focus)?S.focus:['resting','needed','thank']).filter(w=>words().includes(w));
+const oldWords=()=>Array.isArray(S.old)?S.old:OLDW;
+const allW=()=>[...new Set(words().concat(oldWords()))];
+const focus=()=>(Array.isArray(S.focus)?S.focus:['them','going','come','there','stomp']).filter(w=>words().includes(w));
 function say(t){if(S.mute)return;try{const u=new SpeechSynthesisUtterance(t);u.rate=.8;u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function makePlan(){const f=focus(),o=shuf(words().filter(w=>!f.includes(w)));return shuf(f.slice(0,6).concat(o.slice(0,Math.max(0,6-f.length))))}
-function pickWord(used,plan,n){S.sn++;const w=plan[n-1];if(!focus().includes(w)){const c=S.sq.find(m=>m.due<=S.sn&&!used.includes(m.w)&&!plan.includes(m.w)&&words().includes(m.w));if(c){plan[n-1]=c.w;return{w:c.w,back:true}}}
+function makePlan(){const nw=words(),f=shuf(focus()),rest=shuf(nw.filter(w=>!f.includes(w)));
+ const prev=oldWords().filter(w=>!nw.includes(w)),hard=shuf(['friend','needed','resting','thank'].filter(w=>prev.includes(w)));
+ const old=hard.slice(0,1).concat(shuf(prev.filter(w=>!hard.slice(0,1).includes(w))).slice(0,1));
+ let plan=f.slice(0,3).concat(rest).slice(0,4).concat(old);
+ for(const w of shuf(nw.slice()))if(plan.length<6&&!plan.includes(w))plan.push(w);
+ return shuf(plan.slice(0,6))}
+function pickWord(used,plan,n){S.sn++;const w=plan[n-1];if(!focus().includes(w)){const c=S.sq.find(m=>m.due<=S.sn&&!used.includes(m.w)&&!plan.includes(m.w)&&allW().includes(m.w));if(c){plan[n-1]=c.w;return{w:c.w,back:true}}}
  return{w,back:S.sq.some(m=>m.w===w)}}
 function spTrack(w,ok){S.sp[0]++;if(ok)S.sp[1]++;const m=S.sq.find(x=>x.w===w);
  if(!ok){if(m){m.need=2;m.due=S.sn+3}else S.sq.push({w,need:2,due:S.sn+3})}else if(m){if(--m.need<=0)S.sq.splice(S.sq.indexOf(m),1);else m.due=S.sn+3}save()}
@@ -350,16 +396,20 @@ function spell(n=1,used=[],plan=null){
    setTimeout(()=>{if(my!==run)return;picked=picked.filter((p,i)=>guess[i]===w[i]&&picked.slice(0,i).every((q,j)=>guess[j]===w[j]));paint()},1300)}};
  sayAll();
 }
+function bondPick(){const sk=S.skill==='ones1'||S.skill==='from10'?S.skill:'hw';
+ for(let i=0;i<10;i++){const p=pick(sk);if(p.op==='−'&&p.a>10&&p.a<=18&&p.b<10&&p.b>p.a-10){if(p.sk!=='ones1'&&p.sk!=='from10')p.sk=R(0,1)?'from10':'ones1';if(sk!=='hw')p.sk=sk;return p}}
+ const p=gen('from10');if(sk==='ones1')p.sk='ones1';return p}
 function bonds(n=1){
- const my=run,p=pick('from10'),o=p.a-10,t=10-p.b;
- const st=[[`${p.a} is 10 and`,o],[`10 − ${p.b} =`,t],[`${t} + ${o} =`,p.ans]];
- let k=0,missed=false;
- const draw=()=>{arena.innerHTML=`<p class="goal">Problem ${n} of 5</p>${p.back?BACK:''}<div class="q">${p.a} − ${p.b} = <span class="blank">${k>2?p.ans:''}</span></div>
-  <div class="bwrap">${bond(p.a,k>0?10:'?',k>0?o:'?')}<ol class="steps">${st.map(([q,a],i)=>`<li class="${i<k?'done':i===k?'now':''}">${q} <b class="sb">${i<k?a:''}</b></li>`).join('')}</ol></div>
-  <div class="ch">${k<3?opts(st[k][1]).map(v=>`<button class="c" data-v="${v}">${v}</button>`).join(''):''}</div><div class="help"></div>`;
-  const ch=arena.querySelector('.ch');ch.onclick=e=>{const b=e.target.closest('.c');if(!b||b.disabled)return;
-   if(+b.dataset.v===st[k][1]){yay();k++;if(k===3){if(!missed)track(p,true);record('from10',!missed);draw();setTimeout(()=>{if(my!==run)return;n<5?bonds(n+1):win('Ten Takedown Champion!')},1100)}else draw()}
-   else{b.classList.add('no');b.disabled=true;oops();if(!missed)track(p,false);missed=true;arena.querySelector('.help').innerHTML=frame(p)}}};
+ const my=run,p=bondPick(),o=p.a-10,t=10-p.b,r=p.b-o,m=p.sk;
+ const st=m==='ones1'?[[`${p.b} is ${o} and`,r],[`${p.a} − ${o} =`,10],[`10 − ${r} =`,p.ans]]:[[`${p.a} is 10 and`,o],[`10 − ${p.b} =`,t],[`${t} + ${o} =`,p.ans]];
+ let k=0,missed=false,stepMiss=0;
+ const draw=()=>{arena.innerHTML=`<p class="goal">Problem ${n} of 5</p>${p.back?BACK:''}<p class="mth">${m==='ones1'?`Ones first: take away the ${o} extra to make 10`:'Take from 10'}</p><div class="q">${p.a} − ${p.b} = <span class="blank${k>2?' right':''}">${k>2?p.ans:''}</span></div>
+  <div class="bwrap">${m==='ones1'?bond(p.b,o,k>0?r:'?'):bond(p.a,k>0?10:'?',k>0?o:'?')}<ol class="steps">${st.map(([q,a],i)=>`<li class="${i<k?'done':i===k?'now':''}">${i<=k?`${q} <b class="sb">${i<k?a:''}</b>`:'…'}</li>`).join('')}</ol></div>
+  ${k<3?PAD:''}<div class="help"></div>`;
+  if(k<3)bindPad(arena,()=>arena.querySelector('.steps li.now .sb'),v=>{
+   if(v===st[k][1]){yay();k++;stepMiss=0;draw();if(k===3){if(!missed)track(p,true);record(m,!missed);setTimeout(()=>{if(my!==run)return;n<5?bonds(n+1):win('Ten Takedown Champion!')},1200)}return 'done'}
+   oops();flash(arena.querySelector('.steps li.now .sb'));if(!missed)track(p,false);missed=true;stepMiss++;
+   arena.querySelector('.help').innerHTML=(stepMiss>=2?`<p class="hint">This step is <b>${st[k][1]}</b>. Type ${st[k][1]} and tap Check.</p>`:'')+frame(p);return 'clear'})};
  draw();
 }
 function confetti(){const cs=['#ff5d5d','#ffd23f','#3db7f2','#22a866','#ff4fa3'];for(let i=0;i<40;i++){const d=document.createElement('i');d.className='conf';d.style.left=R(0,100)+'vw';d.style.background=cs[i%5];d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
@@ -375,7 +425,7 @@ function lose(){oops();endScreen('The comet zoomed past this time!','Nice try, C
 
 /* screens */
 function show(id){for(const s of['home','play','par'])$(s).classList.toggle('hide',s!==id);$('homeTop').classList.toggle('hide',id==='home');$('homeF').classList.toggle('hide',id==='home');window.scrollTo({top:0,behavior:'smooth'})}
-function stop(){run++;clearInterval(timer);clearInterval(cdT)}
+function stop(){run++;keyH=null;clearInterval(timer);clearInterval(cdT)}
 function start(g){stop();game=g;$('gTitle').textContent=GT[g];showLvl();show('play');({spell,story,bonds,monster,race,bubbles})[g]();if(g==='spell')$('lvl').textContent="This week's spelling words"}
 function home(){stop();paint();show('home')}
 function paint(){
@@ -388,7 +438,7 @@ function paint(){
  $('art3').innerHTML=`<svg viewBox="0 0 120 90" width="130" height="96" aria-hidden="true">${[[30,55,24,200],[78,38,28,330],[96,74,14,50]].map(([x,y,r,h])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="hsl(${h} 85% 75%)" stroke="#13233a" stroke-width="3"/><circle cx="${x-r/3}" cy="${y-r/3}" r="${r/5}" fill="#fff"/>`).join('')}</svg>`;
  $('shelf').innerHTML=Array.from({length:12},(_,i)=>planet(i,i<Math.floor(S.stars/3))).join('');
  $('mq').innerHTML=S.mq.length?S.mq.map(m=>`<span class="chip">${m.a} ${m.op} ${m.b}</span>`).join(''):'<span>None right now. Nice!</span>';
- $('wl').value=words().join(', ');$('fl').value=focus().join(', ');$('spStat').textContent=S.sp[0]?`Spelling: ${Math.round(S.sp[1]/S.sp[0]*100)}% right on the first try (${S.sp[0]} words). Words still practicing:`:'Spelling: no words played yet.';
+ $('wl').value=words().join(', ');$('ol').value=oldWords().join(', ');$('fl').value=focus().join(', ');$('spStat').textContent=S.sp[0]?`Spelling: ${Math.round(S.sp[1]/S.sp[0]*100)}% right on the first try (${S.sp[0]} words). Words still practicing:`:'Spelling: no words played yet.';
  $('sq').innerHTML=S.sq.map(m=>`<span class="chip">${esc(m.w)}</span>`).join('');
  $('ptab').innerHTML=KS.map(k=>{const[t,c]=S.st[k];return`<tr><td>${SK[k]}</td><td class="n">${t}</td><td class="n">${t?Math.round(c/t*100)+'%':'–'}</td><td class="n">${S.lvl[k]}</td></tr>`}).join('');
 }
@@ -398,7 +448,7 @@ $('home').onclick=e=>{const lk=e.target.closest('[data-lk]');if(lk){const i=+lk.
 $('backB').onclick=home;$('backP').onclick=home;$('homeTop').onclick=home;$('homeF').onclick=home;
 $('parB').onclick=()=>{stop();paint();show('par')};
 $('muteB').onclick=()=>{S.mute=!S.mute;save();paint();tone(600,.1)};
-$('wlSave').onclick=()=>{const v=$('wl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.words=v.length?[...new Set(v)]:null;const fv=$('fl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.focus=[...new Set(fv)];if(S.words)S.words=[...new Set(S.words.concat(S.focus))];else if(S.focus.some(w=>!DEFW.includes(w)))S.words=[...new Set(DEFW.concat(S.focus))];S.sq=[];save();paint();$('wlMsg').textContent='Saved!'};
+$('wlSave').onclick=()=>{const v=$('wl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.words=v.length?[...new Set(v)]:null;const fv=$('fl').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.focus=[...new Set(fv)];if(S.words)S.words=[...new Set(S.words.concat(S.focus))];else if(S.focus.some(w=>!DEFW.includes(w)))S.words=[...new Set(DEFW.concat(S.focus))];const ov=$('ol').value.toLowerCase().split(/[,\n]+/).map(x=>x.trim().replace(/[^a-z']/g,'')).filter(Boolean);S.old=[...new Set(ov)];S.sq=[];save();paint();$('wlMsg').textContent='Saved!'};
 let armed=false;$('resetB').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase stars and levels';setTimeout(()=>{armed=false;e.target.textContent='Reset all progress'},4000);return}
  S.stars=0;for(const k of KS){S.lvl[k]=1;S.st[k]=[0,0]}S.mq=[];S.qn=0;S.sq=[];S.sp=[0,0];save();armed=false;e.target.textContent='Reset all progress';paint()};
 paint();
