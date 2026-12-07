@@ -13,7 +13,7 @@ A math practice game for a first grader. It's one self-contained `index.html` wi
 ## Features
 - Skills: This week's homework (the default: exact worksheet problems from 7-2 and 7-3, mixed 3-to-1 with review), subtract from 10, ones first, add to 10, add to 20, take away to 20, or a mix of all of them.
 - Answers are typed on a number pad instead of picked from choices, so guessing doesn't work.
-- 12 player jerseys unlock with stars, starting with Cooper Flagg.
+- 13 player jerseys unlock with stars, starting with Cooper Flagg, with a trophy for every 4 players.
 - Levels adjust on their own: 4 right in a row moves up a level, and 2 misses in a row moves down.
 - Missed problems come back a few problems later until they're answered right twice.
 - After a miss, a hint shows ten-frame and number-bond pictures.
